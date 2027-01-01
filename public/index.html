@@ -29,9 +29,11 @@ button,input{font:inherit;color:inherit}
 #save{font-size:13px;color:#c9aede}
 :focus-visible{outline:3px solid #ffd21f;outline-offset:-3px}
 main{padding:4px 14px}#grid{display:grid;gap:4px 2px;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
-.d{position:relative;border:0;background:none;padding:0 0 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;touch-action:manipulation}
+.d{position:relative;border:0;background:none;padding:0 0 1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;touch-action:manipulation}
 .s{display:block;width:var(--i,82px);height:var(--i,82px);background:url(dark.webp);background-size:1100% 1000%;flex:none}
 .d b{position:relative;margin:-13px -2px 0;font-size:13px;font-stretch:100%;letter-spacing:-.02em;line-height:.9;font-weight:900;text-align:center;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 3px 3px #000;transform:rotate(var(--r,-3deg));color:#d9cfe0}
+.x{position:relative;font-size:12px;line-height:13px;font-weight:800;font-stretch:100%;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.Common{color:#c9ccd4}.Rare{color:#4db8ff}.Epic{color:#e58cff}.Legendary{color:#ffa726}.Mythic{color:#ff5c77}
 .d:nth-child(3n) b{--r:4deg}.d:nth-child(4n+1) b{--r:-5deg}.d:nth-child(5n) b{--r:0deg}
 .d:hover .s{transform:scale(1.1)}
 .d[aria-pressed=true]{background:radial-gradient(closest-side,#7a12c4,#5a0c9466 55%,transparent)}
@@ -89,7 +91,8 @@ const clean=x=>({o:[...new Set(Array.isArray(x?.o)?x.o:[])].filter(n=>N.includes
 try{const l=JSON.parse(localStorage.getItem(KEY));if(l)st=clean(l)}catch{}
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));say('saved')}catch{say('nosave')}};
 const spr=n=>{const i=N.indexOf(n);return `<span class="s" style="background-position:${i%11*10}% ${Math.floor(i/11)/9*100}%"></span>`};
-const card=n=>`<button class="d${REC[n]?' f':''}" data-n="${n}" aria-pressed="${st.o.includes(n)}">${spr(n)}<b>${n}</b></button>`;
+const rtag=n=>{const r=rar(N.indexOf(n));return `<span class="x ${r}">${r}</span>`};
+const card=n=>`<button class="d${REC[n]?' f':''}" data-n="${n}" aria-pressed="${st.o.includes(n)}">${spr(n)}<b>${n}</b>${rtag(n)}</button>`;
 const part=p=>`<div class="p">${spr(p)}${p}</div>`;
 const T=['all','miss','own','fus'];
 $('tabs').innerHTML=T.map(k=>`<button id="t-${k}" data-f="${k}"></button>`).join('');
@@ -97,7 +100,7 @@ document.querySelector('.bar').insertAdjacentHTML('beforeend',RW.slice(0,4).map(
 function list(){const s=q.toLowerCase().replace(/[^a-z0-9]/g,'');return N.filter(n=>{const o=st.o.includes(n);return(f!='miss'||!o)&&(f!='own'||o)&&(f!='fus'||REC[n])&&n.toLowerCase().replace(/[^a-z0-9]/g,'').includes(s)})}
 function fit(){const g=$('grid');g.style.cssText='';if(f=='fus'||innerWidth<900)return;const k=g.children.length;if(!k)return;
  const H=innerHeight-document.querySelector('header').offsetHeight-92-26,W=g.clientWidth;let b=[0];
- for(let c=6;c<=26;c++){const w=(W-4*(c-1))/c,r=Math.ceil(k/c),h=(H-4*(r-1))/r-12,i=Math.min(w,h,130);if(w>=68&&i>b[0])b=[i,c]}
+ for(let c=6;c<=26;c++){const w=(W-4*(c-1))/c,r=Math.ceil(k/c),h=(H-4*(r-1))/r-16,i=Math.min(w,h,130);if(w>=68&&i>b[0])b=[i,c]}
  if(b[0]>=54){g.style.gridTemplateColumns=`repeat(${b[1]},minmax(0,1fr))`;g.style.setProperty('--i',Math.floor(b[0])+'px')}}
 function head(){const c=st.o.length,x=RW.findIndex(r=>r>c);$('n').innerHTML=`${c}/101<small>${t.sub}${st.p?` · ${t.pres} ${st.p}`:''}</small>`;$('fill').style.width=c/1.01+'%';
  $('next').textContent=x<0?t.done:t.next(RW[x]-c,t.rw[x]);$('undo').disabled=!undo.length;$('rw').innerHTML=RW.slice(0,4).map((r,i)=>`<li class="${c>=r?'ok':''}"><b>${r}</b> = ${t.rw[i]}</li>`).join('');
@@ -106,7 +109,7 @@ function draw(){const l=list(),g=$('grid');g.className=f=='fus'?'rec':'';
  g.innerHTML=l.map(n=>f=='fus'?`<div class="r">${card(n)}${REC[n].map(part).join('<em>+</em>')}</div>`:card(n)).join('');
  $('empty').hidden=!!l.length;$('empty').textContent=q?(f=='fus'?t.nofus:t.none):f=='own'?t.noown:t.nomiss;head();fit()}
 function info(n){cur=n;const i=N.indexOf(n),r=REC[n];
- $('info').innerHTML=spr(n)+`<div class="t"><strong>${n}</strong>${rar(i)} ${PC.includes(n)?t.prot:''}${r?t.fusion:PC.includes(n)?t.pdroid:t.droid}</div>`+(r?r.map(part).join('<em>+</em>'):'')}
+ $('info').innerHTML=spr(n)+`<div class="t"><strong>${n}</strong><span class="${rar(i)}">${rar(i)}</span> ${PC.includes(n)?t.prot:''}${r?t.fusion:PC.includes(n)?t.pdroid:t.droid}</div>`+(r?r.map(part).join('<em>+</em>'):'')}
 function sync(){document.querySelectorAll('.d').forEach(e=>e.setAttribute('aria-pressed',st.o.includes(e.dataset.n)))}
 function change(nx){undo.push(st);if(undo.length>60)undo.shift();put(nx)}
 function put(nx){st=nx;local()}
