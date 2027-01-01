@@ -3,10 +3,13 @@
 Star Wars: Droid Tycoon için 101 Scourge droidlik takip sitesi. Düz HTML, CSS ve JavaScript; kurulum veya build yok.
 
 ## Dosyalar
-- `public/index.html`: sayfanın tamamı (tasarım, droid listesi `N`, fusion tarifleri `REC`, ödüller `RW`)
+- `public/index.html`: sayfanın tamamı (tasarım, droid listesi `N`, fusion tarifleri `REC`, ödül eşikleri `RW`, metinler `TXT`)
 - `public/dark.webp`, `lit.webp`, `droids.webp`: 11 x 10 düzeninde droid görselleri (eksik, var, normal renk)
 - `public/title.webp`, `vines.webp`, `smoke.webp`, `icon.png`: tema görselleri
 - `vercel.json`: Vercel'e `public` klasörünü yayınlamasını söyler
+
+## Dil
+Varsayılan İngilizce. Sağ üstteki EN / TR düğmesi dili değiştirir ve seçimi hatırlar. Metinler `index.html` içindeki `TXT` nesnesinde.
 
 ## Vercel
 Bu klasörde `npx vercel --prod` çalıştır ya da klasörü GitHub'a atıp Vercel'de içe aktar.

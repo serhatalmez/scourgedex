@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>Scourgedex takibi</title>
-<meta name="description" content="Star Wars: Droid Tycoon için Scourgedex takibi: 101 Scourge droid, 28 fusion tarifi ve ödüller.">
+<html lang="en"><head><meta charset="utf-8"><title>Scourgedex Tracker</title>
+<meta name="description" content="Scourgedex tracker for Star Wars: Droid Tycoon: all 101 Scourge droids, 28 fusion recipes and rewards.">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="theme-color" content="#09070c">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,14 +11,15 @@ body{margin:0;min-height:100%;color-scheme:dark;color:#fff;font:italic 800 15px/
 #bg{position:fixed;inset:0;z-index:-1;background:#09070c url(smoke.webp) center/cover}
 #bg::before,#bg::after{content:"";position:absolute;bottom:0;right:0;width:min(44vw,460px);aspect-ratio:405/435;background:url(vines.webp) center/100% 100%}
 #bg::before{right:auto;left:0;transform:scaleX(-1)}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px) minmax(0,1fr);gap:0 16px;padding:0 20px;align-items:center}
+header{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px) minmax(0,1fr);gap:0 16px;padding:0 20px;align-items:center}
 h1{margin:0;font-size:0;line-height:0;text-align:center}h1 img{mix-blend-mode:screen;width:100%;height:auto;display:block}
 .cnt{transform:rotate(-4deg);max-width:270px;color:#b73dff}
 #n{font-size:40px;font-weight:900;line-height:1}#n small{display:block;font-size:16px;line-height:1.1;color:#cf86ff}
 .bar{position:relative;height:20px;margin-top:6px;border:3px solid #a42bf5;background:#000;padding:2px}
 #fill{height:100%;width:0;background:repeating-linear-gradient(97deg,#a92cff 0 7px,#9420ea 7px 9px,#b745ff 9px 15px)}
 .bar u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
-#rw{list-style:none;margin:0;padding:0;justify-self:end;color:#c987ff;font-size:15px;line-height:1.45}#rw li.ok{color:#fff}#rw li.ok::after{content:" ✓"}#rw b{display:inline-block;min-width:34px;color:#fff}
+#lang{position:absolute;z-index:2;top:2px;right:16px;display:flex}#lang button{width:46px;height:44px;border:0;background:none;padding:0;cursor:pointer;font-size:16px;color:#c9aede}#lang button[aria-pressed=true]{color:#fff;text-decoration:underline 3px #b73dff;text-underline-offset:5px}
+#rw{list-style:none;margin:36px 0 0;padding:0;justify-self:end;color:#c987ff;font-size:15px;line-height:1.45}#rw li.ok{color:#fff}#rw li.ok::after{content:" ✓"}#rw b{display:inline-block;min-width:34px;color:#fff}
 #next{font-size:14px;color:#fff;margin-top:5px}
 .tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;margin-top:-4px}
 button,input{font:inherit;color:inherit}
@@ -42,54 +43,74 @@ main{padding:4px 14px}#grid{display:grid;gap:4px 2px;grid-template-columns:repea
 .r .d{width:112px;flex:none;--i:84px}
 .p{flex:1;text-align:center;font-size:13px;line-height:1;padding:6px 1px}.p .s{--i:56px;margin:0 auto 3px;background-image:url(droids.webp)}.r em,#info em{color:#c04bff;font-weight:900;font-size:20px}
 #empty{padding:40px 8px;font-size:20px;text-align:center}
-#info{z-index:5;position:fixed;inset:auto 0 0;height:92px;background:linear-gradient(#1c0a2bf2,#08050bf7);border-top:3px solid #a42bf5;display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 16px}
+#info{z-index:5;position:fixed;inset:auto 0 0;height:92px;background:linear-gradient(#1c0a2b,#08050b);border-top:3px solid #a42bf5;display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 16px}
 #info>.s{--i:76px;background-image:url(lit.webp)}#info .p{flex:0 0 84px}#info .p .s{--i:52px}#info strong{font-size:22px;line-height:1;display:block;color:#cf6bff}#info .t{flex:0 1 400px;font-size:14px;line-height:1.2;font-weight:600;font-style:normal;font-stretch:100%}
 footer{padding:14px 20px;text-align:center;font:500 13px/1.4 Archivo,Arial,sans-serif;color:#b7a5c4}
 dialog{width:min(440px,calc(100vw - 32px));border:3px solid #a42bf5;background:#120719;color:#fff;padding:20px}dialog::backdrop{background:#000b}dialog h2{margin:0;font-size:28px;color:#cf6bff}dialog p{font-weight:600;font-style:normal;margin:8px 0}#msg{min-height:20px;color:#ffd21f}
 textarea{width:100%;border:3px solid #a42bf5;background:#000;color:#fff;padding:8px;font:600 16px/1.3 monospace;resize:vertical}dialog .tools{margin-top:0}
-@media(max-width:899px){header{grid-template-columns:minmax(0,1fr) auto;padding:0 14px}h1{grid-column:1/-1;order:-1;max-width:430px;margin:0 auto}#rw{font-size:13px}.tools{margin-top:12px}}
-@media(max-width:600px){#rw{display:none}.cnt{grid-column:1/-1;width:100%;max-width:none;transform:rotate(-1.5deg)}#n{font-size:32px}#n small{display:inline;margin-left:8px}.tools input{width:130px}.tools{gap:4px}.tools button{padding:0 13px;font-size:14px}#info{gap:4px;padding:4px 10px}#info>.s{display:none}#info .p{flex-basis:62px}#info .t{font-size:13px}#info strong{font-size:18px}}
+@media(max-width:899px){header{grid-template-columns:minmax(0,1fr) auto;padding:0 14px}h1{grid-column:1/-1;order:-1;max-width:430px;margin:0 auto}#rw{font-size:13px;margin:0}.tools{margin-top:12px}}
+@media(max-width:600px){h1{max-width:none;margin:0;padding-right:84px}#lang{right:6px;top:22px}#lang button{width:42px}#rw{display:none}.cnt{grid-column:1/-1;width:100%;max-width:none;transform:rotate(-1.5deg)}#n{font-size:32px}#n small{display:inline;margin-left:8px}.tools input{width:176px}.tools{gap:4px}.tools button{padding:0 13px;font-size:14px}#info{gap:4px;padding:4px 10px}#info>.s{display:none}#info .p{flex-basis:62px}#info .t{font-size:13px}#info strong{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.d .s{transition:transform .12s}}
 </style></head><body>
-<div id="bg"></div><header>
+<div id="bg"></div><header><div id="lang" role="group" aria-label="Language"><button id="l-en" data-l="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button id="l-tr" data-l="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button></div>
 <div class="cnt"><div id="n" aria-live="polite">0/101</div><div class="bar"><div id="fill"></div></div><div id="next"></div></div>
 <h1><img src="title.webp" alt="Scourgedex" width="1170" height="328"></h1><ul id="rw"></ul>
-<div class="tools"><input id="q" type="search" placeholder="Droid ara" aria-label="Droid ara"><span id="tabs" style="display:contents"></span>
-<button id="all">Hepsini işaretle</button><button id="undo" disabled>Geri al</button><button id="reset">Prestij: sıfırla</button><button id="backup">Yedek</button><span id="save" role="status"></span></div></header>
-<main><div id="grid"></div><div id="empty" hidden></div></main><footer>Hayran yapımıdır. Epic Games, Lucasfilm veya Disney ile bağlantısı yoktur. Görseller: Star Wars: Droid Tycoon Wiki ve oyun.</footer><div id="info"></div>
-<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">Yedek</h2><p>İşaretler bu tarayıcıda durur. Başka cihaza taşımak için kodu kopyala, orada yapıştırıp yükle.</p>
-<textarea id="code" rows="3" spellcheck="false" aria-label="Yedek kodu"></textarea><p id="msg" role="status"></p><div class="tools"><button id="copy">Kodu kopyala</button><button id="load">Kodu yükle</button><button id="close">Kapat</button></div></dialog>
+<div class="tools"><input id="q" type="search" placeholder="Search droids" aria-label="Search droids"><span id="tabs" style="display:contents"></span>
+<button id="all" data-t="all">Mark all</button><button id="undo" data-t="undo" disabled>Undo</button><button id="reset" data-t="reset">Prestige: reset</button><button id="backup" data-t="backup">Backup</button><span id="save" role="status"></span></div></header>
+<main><div id="grid"></div><div id="empty" hidden></div></main><footer data-t="foot">Fan-made. Not affiliated with Epic Games, Lucasfilm or Disney. Images: Star Wars: Droid Tycoon Wiki and the game.</footer><div id="info"></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh" data-t="backup">Backup</h2><p data-t="about">Your marks are stored in this browser. To move them to another device, copy the code, then paste and load it there.</p>
+<textarea id="code" rows="3" spellcheck="false" aria-label="Backup code"></textarea><p id="msg" role="status"></p><div class="tools"><button id="copy" data-t="copy">Copy code</button><button id="load" data-t="load">Load code</button><button id="close" data-t="close">Close</button></div></dialog>
 <script>{
 const N=["Mouse", "Pit", "Gonk", "ION Probe", "CB", "R3", "R5", "R8", "Quad Sentry", "Imperial Probe", "B1 Battle", "DRK-1 Probe", "ID10", "LFT-3R", "BDX Explorer", "ARG", "Senate Hovercam", "B-U4D", "BAL-Core", "ROLL-R", "WHL-EX", "EG-58", "2BB", "A-LT", "R4", "R9", "ZRO-TEC", "B1 Security", "NAV-EX", "Vect-Arm", "HOV-R", "BTL-R", "SA-5", "Groundmech", "L0", "AMP Walker", "Sen-Tri", "Opti-Pod", "Gunrunner", "N-UL", "EGL", "KT", "STRD-3", "BB", "R2", "R6", "Trak-R", "Orb-Walker", "Util-Tec", "SCRP-R", "MPH", "BI-Bit", "B1 Heavy", "B2 Super", "B2 Heavy", "Strike-Orb", "Haul-R", "LNG-Shot", "ARM-Core", "OPT-AR", "LOM", "Proto-Roller", "Mecha-Droid", "Mono-WLKR", "RO-TOR", "FUS-3", "JO9-4MN", "PLNK", "BB9", "R7", "QIK-BIT", "HV-EE", "B2-RP", "Cyclo-Grav", "Opti-STRK", "ORB-XL", "Tor-Q", "PZ", "Snow Mouse", "RIC", "Loadlifter", "LEP", "RIC-1200", "RIV-3T", "LUG-G", "LOW-MO", "DRFT-R", "Cyclens", "MO-Trak", "TRI-TEK", "AXI-POD", "ECG", "MO-TRO", "SKM-MR", "IG", "KX", "SRV-O", "X-ONK", "AX-L", "TDA", "KL-NK"],REC={"ION Probe": ["Mouse", "Mouse", "ID10"], "Quad Sentry": ["R5", "R5", "ID10"], "LFT-3R": ["Imperial Probe", "Imperial Probe", "Gonk"], "WHL-EX": ["Mouse", "Mouse", "ARG"], "ZRO-TEC": ["ID10", "ID10", "2BB"], "BTL-R": ["B1 Battle", "BDX Explorer", "R9"], "N-UL": ["Gunrunner", "BB", "B1 Heavy"], "STRD-3": ["Senate Hovercam", "Senate Hovercam", "MPH"], "SCRP-R": ["Gonk", "Groundmech", "R6"], "BI-Bit": ["R9", "R9", "EGL"], "ARM-Core": ["ARG", "ARG", "B2 Heavy"], "OPT-AR": ["R2", "R2", "B2 Super"], "RO-TOR": ["Pit", "B1 Battle", "BB9"], "FUS-3": ["B-U4D", "B-U4D", "R7"], "QIK-BIT": ["Groundmech", "Groundmech", "BB9"], "HV-EE": ["BB9", "BB9", "JO9-4MN"], "ORB-XL": ["CB", "Gunrunner", "B2-RP"], "Tor-Q": ["KT", "KT", "B2-RP"], "RIV-3T": ["RIC", "IG", "KX"], "LUG-G": ["ID10", "R5", "Loadlifter"], "LOW-MO": ["A-LT", "A-LT", "Loadlifter"], "AXI-POD": ["BDX Explorer", "R7", "RIC"], "MO-TRO": ["A-LT", "A-LT", "ECG"], "SKM-MR": ["A-LT", "A-LT", "Snow Mouse"], "SRV-O": ["B1 Heavy", "B1 Heavy", "RIC-1200"], "X-ONK": ["KX", "KX", "Gonk"], "AX-L": ["IG", "IG", "MPH"], "KL-NK": ["PZ", "PZ", "RIC"]},PC=["SA-5", "LOM", "PZ", "TDA"];
-const RW=[[25,'200 Nova Crystal'],[45,'Scourge base paint'],[70,'500 Nova Crystal'],[90,'Scourge Prime base paint'],[101,'prestij: 500 Nova Crystal ve +1 Hive Mind']];
+const RW=[25,45,70,90,101];
+// Metinler: yeni dil eklemek icin ayni anahtarlarla bir blok daha ekle ve #lang icine bir dugme koy
+const TXT={
+en:{title:'Scourgedex Tracker',search:'Search droids',code:'Backup code',lang:'Language',all:'Mark all',undo:'Undo',reset:'Prestige: reset',sure:'Sure? Clear all',backup:'Backup',copy:'Copy code',load:'Load code',close:'Close',
+ foot:'Fan-made. Not affiliated with Epic Games, Lucasfilm or Disney. Images: Star Wars: Droid Tycoon Wiki and the game.',
+ about:'Your marks are stored in this browser. To move them to another device, copy the code, then paste and load it there.',
+ tabs:{all:'All',miss:'Missing',own:'Owned',fus:'Fusion'},rw:['200 Nova Crystals','Scourge base paint','500 Nova Crystals','Scourge Prime base paint','prestige: 500 Nova Crystals and +1 Hive Mind'],
+ sub:'submitted',pres:'Prestige',next:(k,r)=>`${k} more droid${k==1?'':'s'} to ${r}`,done:'All done. You can prestige at Scourge Prime on Friday.',
+ none:'No droid with that name.',noown:'Nothing marked yet. Go back to All and tap the droids you have.',nomiss:'No droids missing.',nofus:'No fusion droid with that name.',
+ saved:'Saved',nosave:'This browser won’t allow saving',copied:'Copied.',manual:'Code selected, copy it yourself.',bad:'That code isn’t valid.',
+ prot:'protocol ',fusion:'fusion. At least 1 Scourge part, the rest Stellar or Kyber.',pdroid:'droid. Comes from Scourge crates.',droid:'droid. Comes from the Friday conveyor, Scourge crates or fusion.'},
+tr:{title:'Scourgedex takibi',search:'Droid ara',code:'Yedek kodu',lang:'Dil',all:'Hepsini işaretle',undo:'Geri al',reset:'Prestij: sıfırla',sure:'Emin misin? Hepsini sil',backup:'Yedek',copy:'Kodu kopyala',load:'Kodu yükle',close:'Kapat',
+ foot:'Hayran yapımıdır. Epic Games, Lucasfilm veya Disney ile bağlantısı yoktur. Görseller: Star Wars: Droid Tycoon Wiki ve oyun.',
+ about:'İşaretler bu tarayıcıda durur. Başka cihaza taşımak için kodu kopyala, orada yapıştırıp yükle.',
+ tabs:{all:'Tümü',miss:'Eksik',own:'Var',fus:'Fusion'},rw:['200 Nova Crystal','Scourge base paint','500 Nova Crystal','Scourge Prime base paint','prestij: 500 Nova Crystal ve +1 Hive Mind'],
+ sub:'teslim edildi',pres:'Prestij',next:(k,r)=>`${k} droid sonra ${r}`,done:'Hepsi tamam. Cuma günü Scourge Prime’da prestij yapabilirsin.',
+ none:'Bu isimde droid yok.',noown:'Henüz işaretli droid yok. Tümü’ne dön ve sende olanlara dokun.',nomiss:'Eksik droid kalmadı.',nofus:'Bu isimde fusion droidi yok.',
+ saved:'Kaydedildi',nosave:'Tarayıcı kaydetmeye izin vermiyor',copied:'Kopyalandı.',manual:'Kod seçildi, elle kopyala.',bad:'Bu kod geçerli değil.',
+ prot:'protokol ',fusion:'fusion. En az 1 Scourge, kalanı Stellar veya Kyber.',pdroid:'droid. Scourge crate’ten çıkar.',droid:'droid. Cuma konveyörü, Scourge crate veya fusion ile gelir.'}};
+const LKEY='scourgedex-lang';let lang='en';try{if(localStorage.getItem(LKEY)=='tr')lang='tr'}catch{}
+let t=TXT[lang];
 const $=i=>document.getElementById(i),KEY='scourgedex-v1',rar=i=>i<14?'Common':i<33?'Rare':i<61?'Epic':i<78?'Legendary':'Mythic';
 let st={o:[],p:0},undo=[],f='all',q='',cur=0,armed=0;
 const clean=x=>({o:[...new Set(Array.isArray(x?.o)?x.o:[])].filter(n=>N.includes(n)),p:Number(x?.p)||0});
 try{const l=JSON.parse(localStorage.getItem(KEY));if(l)st=clean(l)}catch{}
-const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));say('Kaydedildi')}catch{say('Tarayıcı kaydetmeye izin vermiyor')}};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));say('saved')}catch{say('nosave')}};
 const spr=n=>{const i=N.indexOf(n);return `<span class="s" style="background-position:${i%11*10}% ${Math.floor(i/11)/9*100}%"></span>`};
 const card=n=>`<button class="d${REC[n]?' f':''}" data-n="${n}" aria-pressed="${st.o.includes(n)}">${spr(n)}<b>${n}</b></button>`;
 const part=p=>`<div class="p">${spr(p)}${p}</div>`;
-const T=[['all','Tümü'],['miss','Eksik'],['own','Var'],['fus','Fusion']];
-$('tabs').innerHTML=T.map(t=>`<button id="t-${t[0]}" data-f="${t[0]}">${t[1]}</button>`).join('');
-document.querySelector('.bar').insertAdjacentHTML('beforeend',RW.slice(0,4).map(r=>`<u style="left:${r[0]/1.01}%"></u>`).join(''));
+const T=['all','miss','own','fus'];
+$('tabs').innerHTML=T.map(k=>`<button id="t-${k}" data-f="${k}"></button>`).join('');
+document.querySelector('.bar').insertAdjacentHTML('beforeend',RW.slice(0,4).map(r=>`<u style="left:${r/1.01}%"></u>`).join(''));
 function list(){const s=q.toLowerCase().replace(/[^a-z0-9]/g,'');return N.filter(n=>{const o=st.o.includes(n);return(f!='miss'||!o)&&(f!='own'||o)&&(f!='fus'||REC[n])&&n.toLowerCase().replace(/[^a-z0-9]/g,'').includes(s)})}
 function fit(){const g=$('grid');g.style.cssText='';if(f=='fus'||innerWidth<900)return;const k=g.children.length;if(!k)return;
  const H=innerHeight-document.querySelector('header').offsetHeight-92-26,W=g.clientWidth;let b=[0];
  for(let c=6;c<=26;c++){const w=(W-4*(c-1))/c,r=Math.ceil(k/c),h=(H-4*(r-1))/r-12,i=Math.min(w,h,130);if(w>=68&&i>b[0])b=[i,c]}
  if(b[0]>=54){g.style.gridTemplateColumns=`repeat(${b[1]},minmax(0,1fr))`;g.style.setProperty('--i',Math.floor(b[0])+'px')}}
-function head(){const c=st.o.length,x=RW.find(r=>r[0]>c);$('n').innerHTML=`${c}/101<small>teslim edildi${st.p?' · Prestij '+st.p:''}</small>`;$('fill').style.width=c/1.01+'%';
- $('next').textContent=x?`${x[0]-c} droid sonra ${x[1]}`:'Hepsi tamam. Cuma günü Scourge Prime’da prestij yapabilirsin.';$('undo').disabled=!undo.length;$('rw').innerHTML=RW.slice(0,4).map(r=>`<li class="${c>=r[0]?'ok':''}"><b>${r[0]}</b> = ${r[1]}</li>`).join('');
- T.forEach(t=>$('t-'+t[0]).setAttribute('aria-pressed',f==t[0]))}
+function head(){const c=st.o.length,x=RW.findIndex(r=>r>c);$('n').innerHTML=`${c}/101<small>${t.sub}${st.p?` · ${t.pres} ${st.p}`:''}</small>`;$('fill').style.width=c/1.01+'%';
+ $('next').textContent=x<0?t.done:t.next(RW[x]-c,t.rw[x]);$('undo').disabled=!undo.length;$('rw').innerHTML=RW.slice(0,4).map((r,i)=>`<li class="${c>=r?'ok':''}"><b>${r}</b> = ${t.rw[i]}</li>`).join('');
+ T.forEach(k=>$('t-'+k).setAttribute('aria-pressed',f==k))}
 function draw(){const l=list(),g=$('grid');g.className=f=='fus'?'rec':'';
  g.innerHTML=l.map(n=>f=='fus'?`<div class="r">${card(n)}${REC[n].map(part).join('<em>+</em>')}</div>`:card(n)).join('');
- $('empty').hidden=!!l.length;$('empty').textContent=q?'Bu isimde droid yok.':f=='own'?'Henüz işaretli droid yok. Tümü’ne dön ve sende olanlara dokun.':'Eksik droid kalmadı.';head();fit()}
+ $('empty').hidden=!!l.length;$('empty').textContent=q?(f=='fus'?t.nofus:t.none):f=='own'?t.noown:t.nomiss;head();fit()}
 function info(n){cur=n;const i=N.indexOf(n),r=REC[n];
- $('info').innerHTML=spr(n)+`<div class="t"><strong>${n}</strong>${rar(i)} ${PC.includes(n)?'protokol ':''}${r?'fusion. En az 1 Scourge, kalanı Stellar veya Kyber.':PC.includes(n)?'droid. Scourge crate’ten çıkar.':'droid. Cuma konveyörü, Scourge crate veya fusion ile gelir.'}</div>`+(r?r.map(part).join('<em>+</em>'):'')}
+ $('info').innerHTML=spr(n)+`<div class="t"><strong>${n}</strong>${rar(i)} ${PC.includes(n)?t.prot:''}${r?t.fusion:PC.includes(n)?t.pdroid:t.droid}</div>`+(r?r.map(part).join('<em>+</em>'):'')}
 function sync(){document.querySelectorAll('.d').forEach(e=>e.setAttribute('aria-pressed',st.o.includes(e.dataset.n)))}
 function change(nx){undo.push(st);if(undo.length>60)undo.shift();put(nx)}
 function put(nx){st=nx;local()}
-const say=t=>$('save').textContent=t;
+let said='';const say=k=>{said=k;$('save').textContent=k?t[k]:''};
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.d');if(!b)return;const n=b.dataset.n,o=st.o.includes(n);change({...st,o:o?st.o.filter(x=>x!=n):[...st.o,n]});info(n);
  if(f=='miss'||f=='own'){draw()}else{sync();head()}});
 for(const ev of['pointerover','focusin'])$('grid').addEventListener(ev,e=>{const b=e.target.closest('.d');if(b&&e.pointerType!='touch'&&b.dataset.n!=cur)info(b.dataset.n)});
@@ -97,18 +118,23 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('q').addEventListener('input',e=>{q=e.target.value;draw()});
 $('all').onclick=()=>{const l=list().filter(n=>!st.o.includes(n));if(l.length){change({...st,o:[...st.o,...l]});draw()}};
 $('undo').onclick=()=>{put(undo.pop());draw()};
-$('reset').onclick=e=>{const b=e.currentTarget;if(!armed){b.textContent='Emin misin? Hepsini sil';armed=setTimeout(()=>{armed=0;b.textContent='Prestij: sıfırla'},4000);return}
- clearTimeout(armed);armed=0;b.textContent='Prestij: sıfırla';change({o:[],p:st.p+1});draw()};
+$('reset').onclick=e=>{const b=e.currentTarget;if(!armed){b.textContent=t.sure;armed=setTimeout(()=>{armed=0;b.textContent=t.reset},4000);return}
+ clearTimeout(armed);armed=0;b.textContent=t.reset;change({o:[],p:st.p+1});draw()};
 addEventListener('resize',fit);document.fonts?.ready.then(fit);document.querySelector('h1 img').addEventListener('load',fit);
 // Yedek kodu: 101 droidin var/yok bilgisi (hex) + prestij sayisi
 const encode=()=>{let b=0n;N.forEach((n,i)=>{if(st.o.includes(n))b|=1n<<BigInt(i)});return 'SDX-'+b.toString(16)+'-'+st.p};
 const decode=t=>{const m=/^\s*SDX-([0-9a-f]{1,26})-(\d{1,5})\s*$/i.exec(t);if(!m)return null;const b=BigInt('0x'+m[1]);return{o:N.filter((n,i)=>b>>BigInt(i)&1n),p:+m[2]}};
 const dlg=$('dlg');
 $('backup').onclick=()=>{$('code').value=encode();$('msg').textContent='';dlg.showModal()};
-$('copy').onclick=async()=>{$('code').value=encode();try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='Kopyalandı.'}catch{$('code').select();$('msg').textContent='Kod seçildi, elle kopyala.'}};
-$('load').onclick=()=>{const x=decode($('code').value);if(!x){$('msg').textContent='Bu kod geçerli değil.';return}change(x);draw();dlg.close()};
+$('copy').onclick=async()=>{$('code').value=encode();try{await navigator.clipboard.writeText($('code').value);$('msg').textContent=t.copied}catch{$('code').select();$('msg').textContent=t.manual}};
+$('load').onclick=()=>{const x=decode($('code').value);if(!x){$('msg').textContent=t.bad;return}change(x);draw();dlg.close()};
 $('close').onclick=()=>dlg.close();
 // Baska sekmede yapilan isaretler buraya da yansisin
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{st=clean(JSON.parse(e.newValue));draw()}catch{}});
-draw();info('X-ONK');
+function setLang(l){lang=l;t=TXT[l];clearTimeout(armed);armed=0;document.documentElement.lang=l;document.title=t.title;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);T.forEach(k=>$('t-'+k).textContent=t.tabs[k]);
+ $('q').placeholder=t.search;$('q').setAttribute('aria-label',t.search);$('code').setAttribute('aria-label',t.code);$('lang').setAttribute('aria-label',t.lang);$('msg').textContent='';
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));say(said);draw();info(cur||'X-ONK')}
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setLang(b.dataset.l);try{localStorage.setItem(LKEY,lang)}catch{}});
+setLang(lang);
 }</script></body></html>
