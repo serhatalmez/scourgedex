@@ -40,6 +40,7 @@ main{padding:4px 14px}#grid{display:grid;gap:4px 2px;grid-template-columns:repea
 #info.np .t{flex:0 0 auto}.rc{list-style:none;margin:0 0 0 20px;padding:0;display:grid;grid-template-columns:auto auto;gap:4px 28px;font-size:14px;font-weight:600;font-style:normal;font-stretch:100%}.rc:has(li:only-child){grid-template-columns:auto}.rc b{color:#cf6bff;font-weight:900}
 #ready{margin:0 6px 12px}#ready h2{margin:0 0 6px;font-size:16px;color:#ffd21f}#ready h2 small{font-size:14px;font-weight:600;color:#d9cfe0;margin-left:8px}
 #rl{display:flex;flex-wrap:wrap;gap:8px}#rl>div{display:flex;align-items:center;gap:10px;background:#33104d;padding:4px 10px 4px 4px;font-size:13px;font-weight:600;font-style:normal;font-stretch:100%}#rl .s{--i:54px;background-image:url(lit.webp)}#rl p{margin:0;flex:1}#rl strong{display:block;font-size:16px;font-weight:900;color:#dc93ff}#rl button{height:44px;border:0;padding:0 14px;background:#ffd21f;color:#150620;font-weight:900;cursor:pointer}#rl button:hover{background:#ffe36e}
+#mf{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;min-height:44px;margin:0 auto;padding:0 10px;cursor:pointer}#mf[hidden]{display:none}#sf{width:22px;height:22px;margin:0;accent-color:#a51cff;cursor:pointer}
 #hint{margin:4px auto 10px;max-width:760px;text-align:center;font-size:14px}
 #got{margin:14px 6px 0}#got summary{cursor:pointer;padding:12px 0;font-size:16px}#got div{display:flex;flex-wrap:wrap;gap:8px}#got button{min-height:44px;padding:0 14px;border:0;background:#33104d;cursor:pointer}#got button:hover{background:#561a80}
 .d[aria-pressed=true]{background:radial-gradient(closest-side,#7a12c4,#5a0c9466 55%,transparent)}
@@ -56,6 +57,7 @@ main{padding:4px 14px}#grid{display:grid;gap:4px 2px;grid-template-columns:repea
 footer{padding:14px 20px;text-align:center;font:500 13px/1.4 Archivo,Arial,sans-serif;color:#b7a5c4}
 dialog{width:min(440px,calc(100vw - 32px));border:3px solid #a42bf5;background:#120719;color:#fff;padding:20px}dialog::backdrop{background:#000b}dialog h2{margin:0;font-size:28px;color:#cf6bff}dialog p{font-weight:600;font-style:normal;margin:8px 0}#msg{min-height:20px;color:#ffd21f}
 textarea{width:100%;border:3px solid #a42bf5;background:#000;color:#fff;padding:8px;font:600 16px/1.3 monospace;resize:vertical}dialog .tools{margin-top:0}
+@media(min-width:900px){#mf{min-height:30px}}
 @media(max-width:899px){header{grid-template-columns:minmax(0,1fr) auto;padding:0 14px}h1{grid-column:1/-1;order:-1;max-width:430px;margin:0 auto}#rw{font-size:13px;margin:0}.tools{margin-top:12px}}
 @media(max-width:600px){h1{max-width:none;margin:0;padding-right:84px}#lang{right:6px;top:22px}#lang button{width:42px}#rw{display:none}.cnt{grid-column:1/-1;width:100%;max-width:none;transform:rotate(-1.5deg)}#n{font-size:32px}#n small{display:inline;margin-left:8px}.tools input{width:176px}.tools{gap:4px}.tools button{padding:0 13px;font-size:14px}#info{gap:4px;padding:4px 10px}#info>.s{display:none}#info .p{flex-basis:62px}#info.np{height:auto;min-height:92px;flex-direction:column;align-items:flex-start;padding:8px 14px}.rc{margin:0;grid-template-columns:auto;gap:1px;font-size:13px}body{padding-bottom:140px}#rl>div{width:100%}#ready h2 small{display:block;margin:0}#info .t{font-size:13px}#info strong{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.d .s{transition:transform .12s}}
@@ -65,7 +67,7 @@ textarea{width:100%;border:3px solid #a42bf5;background:#000;color:#fff;padding:
 <h1><img src="title.webp" alt="Scourgedex" width="1170" height="328"></h1><ul id="rw"></ul>
 <div class="tools"><input id="q" type="search" placeholder="Search droids" aria-label="Search droids"><span id="tabs" style="display:contents"></span>
 <button id="all" data-t="all">Mark all</button><button id="undo" data-t="undo" disabled>Undo</button><button id="reset" data-t="reset">Prestige: reset</button><button id="backup" data-t="backup">Backup</button><span id="save" role="status"></span></div></header>
-<main><p id="hint" hidden></p><section id="ready" aria-labelledby="rh" hidden><h2 id="rh"></h2><div id="rl"></div></section><div id="grid"></div><div id="empty" hidden></div><details id="got" hidden><summary id="gs"></summary><div id="gl"></div></details></main><footer data-t="foot">Fan-made. Not affiliated with Epic Games, Lucasfilm or Disney. Images: Star Wars: Droid Tycoon Wiki and the game.</footer><div id="info"></div>
+<main><label id="mf" hidden><input type="checkbox" id="sf" checked><span data-t="showfus">Show fusion droids</span></label><p id="hint" hidden></p><section id="ready" aria-labelledby="rh" hidden><h2 id="rh"></h2><div id="rl"></div></section><div id="grid"></div><div id="empty" hidden></div><details id="got" hidden><summary id="gs"></summary><div id="gl"></div></details></main><footer data-t="foot">Fan-made. Not affiliated with Epic Games, Lucasfilm or Disney. Images: Star Wars: Droid Tycoon Wiki and the game.</footer><div id="info"></div>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" data-t="backup">Backup</h2><p data-t="about">Your marks are stored in this browser. To move them to another device, copy the code, then paste and load it there.</p>
 <textarea id="code" rows="3" spellcheck="false" aria-label="Backup code"></textarea><p id="msg" role="status"></p><div class="tools"><button id="copy" data-t="copy">Copy code</button><button id="load" data-t="load">Load code</button><button id="close" data-t="close">Close</button></div></dialog>
 <script>{
@@ -82,6 +84,7 @@ en:{title:'Scourgedex Tracker',search:'Search droids',code:'Backup code',lang:'L
  hint:(k,m)=>`${k} part${k==1?'':'s'} left for ${m} fusion${m==1?'':'s'}. Tap a droid each time you get one. Each fusion needs at least 1 Scourge part, the rest Stellar or Kyber.`,
  more:(n,k)=>`${n}, ${k} more needed`,have:(a,b)=>`You have ${a} of ${b}.`,for:'Used in',got:k=>`Parts you have (${k})`,back:n=>`Remove one ${n}`,nopart:'No part with that name is still needed.',allparts:'You have every part for your remaining fusions.',allfus:'Every fusion is done.',
  ready:'Ready fusions',noready:'None yet. A fusion shows up here once you have all its parts.',fused:'Fused',fusedl:n=>`Mark ${n} as fused`,
+ showfus:'Show fusion droids',onlyfus:k=>`Only fusion droids are missing (${k}). Tick Show fusion droids to see them.`,
  saved:'Saved',nosave:'This browser won’t allow saving',copied:'Copied.',manual:'Code selected, copy it yourself.',bad:'That code isn’t valid.',
  prot:'protocol ',fusion:'fusion. At least 1 Scourge part, the rest Stellar or Kyber.',pdroid:'droid. Comes from Scourge crates.',droid:'droid. Comes from the Friday conveyor, Scourge crates or fusion.'},
 tr:{title:'Scourgedex takibi',search:'Droid ara',code:'Yedek kodu',lang:'Dil',all:'Hepsini işaretle',undo:'Geri al',reset:'Prestij: sıfırla',sure:'Emin misin? Hepsini sil',backup:'Yedek',copy:'Kodu kopyala',load:'Kodu yükle',close:'Kapat',
@@ -93,10 +96,12 @@ tr:{title:'Scourgedex takibi',search:'Droid ara',code:'Yedek kodu',lang:'Dil',al
  hint:(k,m)=>`${m} fusion için ${k} parça kaldı. Elindeki her droid için bir kez dokun. Her fusion’da en az 1 parça Scourge olmalı, kalanı Stellar veya Kyber.`,
  more:(n,k)=>`${n}, ${k} tane daha lazım`,have:(a,b)=>`Sende ${a}/${b} var.`,for:'Gereken fusion’lar',got:k=>`Sende olan parçalar (${k})`,back:n=>`${n}: birini çıkar`,nopart:'Bu isimde eksik parça yok.',allparts:'Kalan fusion’ların bütün parçaları sende.',allfus:'Bütün fusion’lar tamam.',
  ready:'Hazır fusion’lar',noready:'Henüz yok. Bütün parçaları sende olan fusion burada çıkar.',fused:'Yaptım',fusedl:n=>`${n}: yaptım`,
+ showfus:'Fusion droidlerini göster',onlyfus:k=>`Sadece fusion droidleri eksik (${k}). Görmek için Fusion droidlerini göster’i işaretle.`,
  saved:'Kaydedildi',nosave:'Tarayıcı kaydetmeye izin vermiyor',copied:'Kopyalandı.',manual:'Kod seçildi, elle kopyala.',bad:'Bu kod geçerli değil.',
  prot:'protokol ',fusion:'fusion. En az 1 Scourge, kalanı Stellar veya Kyber.',pdroid:'droid. Scourge crate’ten çıkar.',droid:'droid. Cuma konveyörü, Scourge crate veya fusion ile gelir.'}};
 const LKEY='scourgedex-lang';let lang='en';try{if(localStorage.getItem(LKEY)=='tr')lang='tr'}catch{}
 let t=TXT[lang];
+const FKEY='scourgedex-missing-fusion';let sf=true;try{sf=localStorage.getItem(FKEY)!='0'}catch{}
 const $=i=>document.getElementById(i),KEY='scourgedex-v1',rar=i=>i<14?'Common':i<33?'Rare':i<61?'Epic':i<78?'Legendary':'Mythic';
 // h: elde olan fusion parcalari {droid:adet}, u: isaretlenen fusion'un harcadigi parcalar (isaret kalkinca geri verilir)
 const PT=N.filter(n=>Object.values(REC).some(r=>r.includes(n)));
@@ -118,17 +123,17 @@ const part=p=>`<div class="p">${spr(p)}${p}</div>`;
 const T=['all','miss','own','fus','need'];
 $('tabs').innerHTML=T.map(k=>`<button id="t-${k}" data-f="${k}"></button>`).join('');
 document.querySelector('.bar').insertAdjacentHTML('beforeend',RW.slice(0,4).map(r=>`<u style="left:${r/1.01}%"></u>`).join(''));
-function list(){const s=q.toLowerCase().replace(/[^a-z0-9]/g,'');return N.filter(n=>{const o=st.o.includes(n);return(f!='miss'||!o)&&(f!='own'||o)&&(f!='fus'||REC[n])&&(f!='need'||PT.includes(n)&&need(n))&&n.toLowerCase().replace(/[^a-z0-9]/g,'').includes(s)})}
+function list(){const s=q.toLowerCase().replace(/[^a-z0-9]/g,'');return N.filter(n=>{const o=st.o.includes(n);return(f!='miss'||!o&&(sf||!REC[n]))&&(f!='own'||o)&&(f!='fus'||REC[n])&&(f!='need'||PT.includes(n)&&need(n))&&n.toLowerCase().replace(/[^a-z0-9]/g,'').includes(s)})}
 function fit(){const g=$('grid');g.style.cssText='';if(f=='fus'||innerWidth<900)return;const k=g.children.length;if(!k)return;
- const H=innerHeight-document.querySelector('header').offsetHeight-92-26-(f=='need'?$('hint').offsetHeight+$('ready').offsetHeight+12+$('got').offsetHeight+28:0),W=g.clientWidth;let b=[0];
+ const H=innerHeight-document.querySelector('header').offsetHeight-92-26-$('mf').offsetHeight-(f=='need'?$('hint').offsetHeight+$('ready').offsetHeight+12+$('got').offsetHeight+28:0),W=g.clientWidth;let b=[0];
  for(let c=6;c<=26;c++){const w=(W-4*(c-1))/c,r=Math.ceil(k/c),h=(H-4*(r-1))/r-16,i=Math.min(w,h,130);if(w>=68&&i>b[0])b=[i,c]}
- if(b[0]>=54){g.style.gridTemplateColumns=`repeat(${b[1]},minmax(0,1fr))`;g.style.setProperty('--i',Math.floor(b[0])+'px')}}
+ if(b[0]>=46){g.style.gridTemplateColumns=`repeat(${b[1]},minmax(0,1fr))`;g.style.setProperty('--i',Math.floor(b[0])+'px')}}
 function head(){const c=st.o.length,x=RW.findIndex(r=>r>c);$('n').innerHTML=`${c}/101<small>${t.sub}${st.p?` · ${t.pres} ${st.p}`:''}</small>`;$('fill').style.width=c/1.01+'%';
  $('next').textContent=x<0?t.done:t.next(RW[x]-c,t.rw[x]);$('undo').disabled=!undo.length;$('rw').innerHTML=RW.slice(0,4).map((r,i)=>`<li class="${c>=r?'ok':''}"><b>${r}</b> = ${t.rw[i]}</li>`).join('');
  T.forEach(k=>$('t-'+k).setAttribute('aria-pressed',f==k))}
-function draw(){const l=list(),g=$('grid');g.className=f=='fus'?'rec':'';
+function draw(){const l=list(),g=$('grid');g.className=f=='fus'?'rec':'';$('mf').hidden=f!='miss';
  g.innerHTML=l.map(n=>f=='fus'?`<div class="r">${card(n)}${REC[n].map(part).join('<em>+</em>')}</div>`:f=='need'?pcard(n):card(n)).join('');parts();
- $('empty').hidden=!!l.length;$('empty').textContent=q?(f=='fus'?t.nofus:f=='need'?t.nopart:t.none):f=='need'?(left().length?t.allparts:t.allfus):f=='own'?t.noown:t.nomiss;head();fit()}
+ $('empty').hidden=!!l.length;$('empty').textContent=q?(f=='fus'?t.nofus:f=='need'?t.nopart:t.none):f=='need'?(left().length?t.allparts:t.allfus):f=='own'?t.noown:!sf&&left().length?t.onlyfus(left().length):t.nomiss;head();fit()}
 const recipe=z=>[...new Set(REC[z])].map(p=>{const k=REC[z].filter(y=>y==p).length;return(k>1?k+'x ':'')+p}).join(' + ');
 const can=()=>left().filter(z=>REC[z].every(p=>(st.h[p]||0)>=REC[z].filter(y=>y==p).length));
 function parts(){const on=f=='need',k=PT.reduce((a,n)=>a+need(n),0),g=PT.filter(n=>st.h[n]);$('all').hidden=on;const c=on?can():[];$('ready').hidden=!on||!left().length;$('rh').innerHTML=t.ready+(c.length?` (${c.length})`:`<small>${t.noready}</small>`);
@@ -150,6 +155,7 @@ for(const ev of['pointerover','focusin'])$('grid').addEventListener(ev,e=>{const
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;draw();info(f=='need'?list()[0]||cur:cur);scrollTo(0,0)}});
 $('rl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){change(add(st,b.dataset.n));draw();info(cur)}});
 $('gl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;change({...st,h:{...st.h,[n]:st.h[n]-1}});draw();info(n)});
+$('sf').checked=sf;$('sf').onchange=e=>{sf=e.target.checked;try{localStorage.setItem(FKEY,sf?'1':'0')}catch{}draw()};
 $('q').addEventListener('input',e=>{q=e.target.value;draw()});
 $('all').onclick=()=>{const l=list().filter(n=>!st.o.includes(n));if(l.length){change(l.reduce(add,st));draw()}};
 $('undo').onclick=()=>{put(undo.pop());draw();info(cur)};
