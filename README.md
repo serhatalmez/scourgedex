@@ -12,7 +12,7 @@ Star Wars: Droid Tycoon için 101 Scourge droidlik takip sitesi. Düz HTML, CSS 
 Varsayılan İngilizce. Sağ üstteki EN / TR düğmesi dili değiştirir ve seçimi hatırlar. Metinler `index.html` içindeki `TXT` nesnesinde.
 
 ## Parçalar sekmesi
-İşaretlenmemiş fusion'lara gereken droidleri adetleriyle gösterir. Dokundukça adet azalır, sıfırlanınca kalkar. Bir fusion işaretlenince onun parçaları eldekilerden düşer, işaret kalkınca geri gelir. Yedek kodu parça adetlerini de taşır; eski kodlar çalışmaya devam eder.
+İşaretlenmemiş fusion'lara gereken droidleri adetleriyle gösterir. Dokundukça adet azalır, sıfırlanınca kalkar. Bütün parçaları elde olan fusion'lar üstteki "Hazır fusion'lar" bölümünde çıkar. Bir fusion işaretlenince onun parçaları eldekilerden düşer, işaret kalkınca geri gelir. Yedek kodu parça adetlerini de taşır; eski kodlar çalışmaya devam eder.
 
 ## Vercel
 Bu klasörde `npx vercel --prod` çalıştır ya da klasörü GitHub'a atıp Vercel'de içe aktar.
