@@ -32,6 +32,7 @@ h1{margin:0;font-size:0;line-height:0;text-align:center}h1 img{mix-blend-mode:sc
 .bar{position:relative;height:28px;margin-top:7px}.bar::before{content:"";position:absolute;inset:0;background:#9d00ff;-webkit-mask:var(--frame) center/100% 100%;mask:var(--frame) center/100% 100%}
 #fill{position:absolute;inset:6px 7px;background:#9d00ff;-webkit-mask:var(--grain) 0/auto 100%;mask:var(--grain) 0/auto 100%;clip-path:inset(0 100% 0 0)}
 #next{font-size:13px;font-weight:800;line-height:1.2;color:#fff;margin-top:3px;text-shadow:0 1px 2px #000}
+@media(min-width:1200px){#next:not(.w){white-space:nowrap}.cnt:has(.w){padding-bottom:12px}}@media(min-width:601px) and (max-width:1199px){.cnt{padding-bottom:12px}}
 #rw{list-style:none;margin:36px 0 0;padding:0;justify-self:end;color:#c987ff;font-size:14px;line-height:1.45}#rw li.ok{color:#fff}#rw li.ok::after{content:" ✓"}#rw b{display:inline-block;min-width:34px;color:#fff}
 #lang{position:absolute;z-index:2;top:4px;right:var(--g);display:flex;align-items:center}#lang button{width:42px;height:40px;border:0;background:none;padding:0;font-size:14px;font-weight:600;color:var(--mute)}#lang button[aria-pressed=true]{color:#fff;text-decoration:underline 2px #b73dff;text-underline-offset:6px}
 #save{font-size:12px;color:var(--mute);margin-right:8px;white-space:nowrap}
@@ -155,7 +156,7 @@ function fit(){const g=$('grid');g.style.cssText='';if(f=='fus'||innerWidth<900)
  if(b[0]>=40){g.style.gridTemplateColumns=`repeat(${b[1]},minmax(0,1fr))`;g.style.setProperty('--i',Math.floor(b[0])+'px')}}
 const ICON='<svg viewBox="0 0 62 76" aria-hidden="true" fill="currentColor"><path d="M12 27a19 19 0 0 1 38 0v3H12z" opacity=".75"/><path d="M4 33h54l-1 20 5 21H44l-4-9H24l-5 9H0l6-21z"/></svg>';
 function head(){const c=st.o.length,x=RW.findIndex(r=>r>c);$('n').innerHTML=`${c}/101 <small>${ICON}<span>${t.sub}</span></small>`;$('fill').style.clipPath=`inset(0 ${100-c/1.01}% 0 0)`;
- $('next').textContent=(st.p?`${t.pres} ${st.p} · `:'')+(x<0?(live()?t.donenow:t.done):t.next(RW[x]-c,t.rw[x]));$('undo').disabled=!undo.length;$('rw').innerHTML=RW.slice(0,4).map((r,i)=>`<li class="${c>=r?'ok':i==x?'nx':''}"><b>${r}</b> = ${t.rw[i]}</li>`).join('');
+ $('next').textContent=(st.p?`${t.pres} ${st.p} · `:'')+(x<0?(live()?t.donenow:t.done):t.next(RW[x]-c,t.rw[x]));$('next').className=$('next').textContent.length>45?'w':'';$('undo').disabled=!undo.length;$('rw').innerHTML=RW.slice(0,4).map((r,i)=>`<li class="${c>=r?'ok':i==x?'nx':''}"><b>${r}</b> = ${t.rw[i]}</li>`).join('');
  T.forEach(k=>$('t-'+k).setAttribute('aria-pressed',f==k))}
 function draw(){const l=list(),g=$('grid');g.className=f=='fus'?'rec':'';$('mf').hidden=f!='miss';
  g.innerHTML=l.map(n=>f=='fus'?`<div class="r">${card(n)}${REC[n].map(part).join('<em>+</em>')}</div>`:f=='need'?pcard(n):card(n)).join('');parts();progress();
