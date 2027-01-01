@@ -22,3 +22,6 @@ Bu klasörde `npx vercel --prod` çalıştır ya da klasörü GitHub'a atıp Ver
 
 ## Kayıt
 İşaretler ziyaretçinin kendi tarayıcısında (localStorage) durur. Cihaz değiştirmek için sitedeki "Yedek" düğmesi kullanılır.
+
+## Ziyaretçi sayısı
+Vercel Web Analytics kullanılır (`/_vercel/insights/script.js`). Çalışması için Vercel panelinde projenin Analytics sayfasından Enable denmeli, sonra site yeniden yayınlanmalı.
